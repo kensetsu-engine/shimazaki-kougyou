@@ -94,33 +94,64 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
 @media(max-width:1100px){nav.pc-nav a{padding:4px 7px;font-size:10px}}
 @media(max-width:1024px){nav.pc-nav{display:none};.header-tel{display:none};.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:768px){.hamburger{display:flex};.footer-grid{grid-template-columns:1fr};.footer-bottom{flex-direction:column;gap:8px;text-align:center};.section{padding:72px 20px}}
-
+ 
 <title>工法紹介 | 株式会社島崎工業 さく井工事の各種工法</title>
-<meta name="description" content="島崎工業が手がけるさく井工事の各種工法をご紹介。打込み工法・ロータリー工法・パーカッション工法など、地盤・用途に合わせた最適な工法を選定します。">
+<meta name="description" content="島崎工業が手がけるさく井工事の各種工法をご紹介。ロータリー工法・パーカッション工法・打込み工法・ウォータージェット工法のメリット・デメリットを詳しく解説。地盤・用途に合わせた最適な工法を選定します。">
 <style>
-.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
-.method-card{border:1px solid rgba(11,30,58,.1);padding:40px 32px;position:relative;overflow:hidden;transition:box-shadow .3s}
-.method-card:hover{box-shadow:0 12px 40px rgba(11,30,58,.1)}
-.method-card::before{content:"";position:absolute;top:0;left:0;width:3px;height:0;background:var(--cyan);transition:height .4s}
-.method-card:hover::before{height:100%}
-.method-num{font-family:"Oswald",sans-serif;font-size:40px;font-weight:700;color:rgba(0,180,216,.12);line-height:1;margin-bottom:12px}
-.method-icon{font-size:32px;margin-bottom:12px}
-.method-title{font-family:"Noto Serif JP",serif;font-size:20px;color:var(--navy);font-weight:700;margin-bottom:10px}
-.method-subtitle{font-size:11px;font-family:"Oswald",sans-serif;letter-spacing:.2em;color:var(--cyan);margin-bottom:14px}
-.method-desc{font-size:13px;color:var(--silver);line-height:1.9;margin-bottom:16px}
-.method-tags{display:flex;gap:8px;flex-wrap:wrap}
-.method-tag{font-size:11px;background:var(--light);color:var(--navy);padding:4px 10px;letter-spacing:.05em}
-.selection-guide{background:var(--charcoal);padding:64px;margin-top:80px;position:relative;overflow:hidden}
-.selection-guide::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,180,216,.06) 1px,transparent 1px);background-size:28px 28px}
-.selection-guide-inner{position:relative;z-index:1}
-.selection-guide h3{font-family:"Noto Serif JP",serif;font-size:26px;color:var(--white);font-weight:700;margin-bottom:8px}
-.selection-guide p{font-size:14px;color:rgba(255,255,255,.55);margin-bottom:36px;line-height:1.9}
+/* METHOD CARDS */
+.method-list{display:flex;flex-direction:column;gap:64px;margin-top:56px}
+.method-block{display:grid;grid-template-columns:1fr 2fr;gap:0;border:1px solid rgba(11,30,58,.1);overflow:hidden}
+.method-block-left{background:var(--charcoal);padding:48px 36px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.method-block-left::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,180,216,.06) 1px,transparent 1px);background-size:20px 20px}
+.method-block-left-inner{position:relative;z-index:1}
+.method-num-big{font-family:"Oswald",sans-serif;font-size:72px;font-weight:700;color:rgba(0,180,216,.12);line-height:1;margin-bottom:8px}
+.method-en{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.25em;color:var(--cyan);margin-bottom:8px}
+.method-title-big{font-family:"Noto Serif JP",serif;font-size:22px;color:var(--white);font-weight:700;margin-bottom:16px;line-height:1.4}
+.method-tags{display:flex;gap:6px;flex-wrap:wrap}
+.method-tag{font-size:10px;background:rgba(0,180,216,.12);color:var(--cyan);padding:4px 10px;letter-spacing:.06em;border:1px solid rgba(0,180,216,.25)}
+.method-block-right{padding:48px 44px;background:var(--white)}
+.method-overview{font-size:15px;color:var(--navy);line-height:2;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(11,30,58,.08)}
+.pro-con-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.pro-con-box{padding:24px}
+.pro-con-box.pro{background:rgba(0,180,216,.05);border:1px solid rgba(0,180,216,.2)}
+.pro-con-box.con{background:rgba(180,80,80,.04);border:1px solid rgba(180,80,80,.2)}
+.pro-con-label{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.pro-con-label.pro{color:var(--cyan)}
+.pro-con-label.con{color:rgba(200,80,80,.9)}
+.pro-con-label::before{content:"";width:20px;height:1px;background:currentColor}
+.pro-con-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.pro-con-list li{font-size:13px;color:var(--navy);line-height:1.7;padding-left:16px;position:relative}
+.pro-con-list li::before{position:absolute;left:0;font-size:13px;top:0}
+.pro-con-box.pro .pro-con-list li::before{content:"✓";color:var(--cyan)}
+.pro-con-box.con .pro-con-list li::before{content:"✕";color:rgba(200,80,80,.85)}
+.method-recommend{background:var(--light);padding:20px 24px;font-size:13px;color:var(--navy);line-height:1.8}
+.method-recommend strong{color:var(--cyan);font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;display:block;margin-bottom:4px}
+ 
+/* COMPARISON TABLE */
+.compare-section{background:var(--charcoal);padding:80px 24px;margin-top:0}
+.compare-inner{max-width:1200px;margin:0 auto}
+.compare-table{width:100%;border-collapse:collapse;margin-top:48px}
+.compare-table th,.compare-table td{padding:16px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+.compare-table thead th{background:rgba(0,180,216,.1);color:var(--cyan);font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;font-weight:400;border-bottom:1px solid rgba(0,180,216,.3)}
+.compare-table thead th:first-child{border-left:none}
+.compare-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.compare-table td:first-child{font-family:"Noto Serif JP",serif;color:var(--white);font-weight:700}
+.compare-table td{color:rgba(255,255,255,.55)}
+.best-tag{background:var(--cyan);color:var(--navy);font-size:10px;padding:2px 8px;font-family:"Oswald",sans-serif;letter-spacing:.1em;display:inline-block;margin-left:6px;vertical-align:middle}
+ 
+/* FLOW */
+.selection-guide{background:var(--white);border:1px solid rgba(11,30,58,.1);padding:64px;margin-top:64px;position:relative;overflow:hidden}
+.selection-guide::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--cyan),rgba(0,180,216,.1))}
+.selection-guide h3{font-family:"Noto Serif JP",serif;font-size:24px;color:var(--navy);font-weight:700;margin-bottom:8px}
+.selection-guide-sub{font-size:14px;color:var(--silver);margin-bottom:36px;line-height:1.8}
 .guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.guide-step{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:24px}
-.guide-step-num{font-family:"Oswald",sans-serif;font-size:28px;color:var(--cyan);opacity:.5;margin-bottom:8px}
-.guide-step-title{font-size:14px;color:var(--white);font-weight:700;margin-bottom:6px}
-.guide-step-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.8}
-@media(max-width:768px){.method-grid{grid-template-columns:1fr}.selection-guide{padding:40px 24px}.guide-steps{grid-template-columns:1fr}}
+.guide-step{background:var(--light);padding:24px}
+.guide-step-num{font-family:"Oswald",sans-serif;font-size:28px;color:var(--cyan);opacity:.6;margin-bottom:8px}
+.guide-step-title{font-size:14px;color:var(--navy);font-weight:700;margin-bottom:6px}
+.guide-step-desc{font-size:12px;color:var(--silver);line-height:1.8}
+ 
+@media(max-width:1024px){.method-block{grid-template-columns:1fr}.method-block-left{padding:32px 28px}.method-block-right{padding:36px 28px}.pro-con-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.selection-guide{padding:36px 24px}.guide-steps{grid-template-columns:1fr}.compare-table{font-size:12px}.compare-table th,.compare-table td{padding:12px 10px}}
 </style>
 </head><body>
 <header id="site-header">
@@ -165,89 +196,300 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
   <div class="page-hero-inner">
     <div class="page-hero-label">METHODS</div>
     <h1 class="page-hero">工法紹介</h1>
-    <p class="page-hero-sub">地盤条件・用途・深度に応じた最適な井戸工事工法をご提案します</p>
+    <p class="page-hero-sub">地盤・用途・深度に応じた最適な工法を選定します。各工法のメリット・デメリットを正直にご説明します</p>
     <div class="breadcrumb"><a href="index.html">TOP</a><span class="sep">/</span><span>工法紹介</span></div>
   </div>
 </div>
-
+ 
 <section class="section">
   <div class="section-inner">
     <div class="section-label fade-up">DRILLING METHODS</div>
     <h2 class="section-title fade-up">さく井工事の各種工法<span class="en">WELL DRILLING METHODS</span></h2>
-    <p class="section-desc fade-up">島崎工業では、現場の地盤条件・水脈の深さ・用途などを考慮した上で、最適な工法を選定します。長年の経験と豊富な設備で、どんな現場にも対応します。</p>
-    <div class="method-grid">
-      <div class="method-card fade-up d1">
-        <div class="method-num">01</div>
-        <div class="method-icon">⛏️</div>
-        <div class="method-subtitle">ROTARY METHOD</div>
-        <h3 class="method-title">ロータリー工法</h3>
-        <p class="method-desc">回転ビットで地盤を削りながら掘削する工法。深井戸・中深井戸に適しており、農業用・工業用の本格的な井戸工事で最も多く採用される工法です。粘土層・砂礫層など様々な地盤に対応できます。</p>
-        <div class="method-tags">
-          <span class="method-tag">深井戸向け</span><span class="method-tag">農業用</span><span class="method-tag">工業用</span>
+    <p class="section-desc fade-up">島崎工業では、現場の地盤条件・水脈の深さ・用途・周辺環境などを総合的に判断した上で、最適な工法をご提案します。工法の選択は工事の成否と費用に直結します。それぞれの特徴・メリット・デメリットを正直にご説明しますので、しっかりご理解の上でご依頼ください。</p>
+ 
+    <div class="method-list">
+ 
+      <!-- 01 ロータリー工法 -->
+      <div class="method-block fade-up">
+        <div class="method-block-left">
+          <div class="method-block-left-inner">
+            <div class="method-num-big">01</div>
+            <div class="method-en">ROTARY METHOD</div>
+            <div class="method-title-big">ロータリー工法</div>
+            <div class="method-tags">
+              <span class="method-tag">深井戸</span>
+              <span class="method-tag">農業用</span>
+              <span class="method-tag">工業用</span>
+              <span class="method-tag">島崎工業の主力工法</span>
+            </div>
+          </div>
+        </div>
+        <div class="method-block-right">
+          <p class="method-overview">
+            回転するビット（刃）で地盤を削り取りながら掘り進め、掘削した土砂を泥水とともに地上に排出する工法です。弊社が最も多く採用する主力工法で、農業用・工業用を問わず本格的な深井戸工事に広く使われています。泥水で孔壁を保護しながら掘り進めるため、崩落リスクを抑えながら深くまで掘削できます。
+          </p>
+          <div class="pro-con-grid">
+            <div class="pro-con-box pro">
+              <div class="pro-con-label pro">メリット</div>
+              <ul class="pro-con-list">
+                <li>深い水脈まで確実に到達できる（100m以上も対応）</li>
+                <li>粘土層・砂礫層・砂岩層など様々な地盤に対応できる</li>
+                <li>泥水による孔壁保護で崩落リスクが低い</li>
+                <li>大口径の井戸が掘れ、大量取水が可能</li>
+                <li>農業・工業用など高水量が必要な用途に最適</li>
+              </ul>
+            </div>
+            <div class="pro-con-box con">
+              <div class="pro-con-label con">デメリット・注意点</div>
+              <ul class="pro-con-list">
+                <li>重機・ポンプ設備が大型になるため費用が高め</li>
+                <li>工期が長くなる傾向がある（数日〜1週間以上）</li>
+                <li>泥水の処理・排水スペースが必要</li>
+                <li>狭小地や道路に面した現場では搬入が難しい場合がある</li>
+                <li>家庭用の小規模な用途には過剰スペックになることも</li>
+              </ul>
+            </div>
+          </div>
+          <div class="method-recommend">
+            <strong>こんな現場に向いています</strong>
+            農業・畜産・工場などで大量の水を安定的に使いたい場合、深さ30m以上の深い水脈を狙う必要がある場合、長期にわたって安定稼働させたい本格的な井戸を求める場合に最適です。
+          </div>
         </div>
       </div>
-      <div class="method-card fade-up d2">
-        <div class="method-num">02</div>
-        <div class="method-icon">🔨</div>
-        <div class="method-subtitle">PERCUSSION METHOD</div>
-        <h3 class="method-title">パーカッション工法</h3>
-        <p class="method-desc">重いビットを上下に打ち込む衝撃力で掘削する工法。岩盤や硬い地層の掘削に適しており、礫層が多い関東地方でも確実に掘削できます。地盤が硬い現場での実績が多数あります。</p>
-        <div class="method-tags">
-          <span class="method-tag">岩盤・硬地層</span><span class="method-tag">礫層対応</span>
+ 
+      <!-- 02 パーカッション工法 -->
+      <div class="method-block fade-up">
+        <div class="method-block-left">
+          <div class="method-block-left-inner">
+            <div class="method-num-big">02</div>
+            <div class="method-en">PERCUSSION METHOD</div>
+            <div class="method-title-big">パーカッション工法</div>
+            <div class="method-tags">
+              <span class="method-tag">岩盤対応</span>
+              <span class="method-tag">硬質地盤</span>
+              <span class="method-tag">礫層</span>
+            </div>
+          </div>
+        </div>
+        <div class="method-block-right">
+          <p class="method-overview">
+            重い鉄製のビット（錐）を上から繰り返し落とし、その衝撃力で地盤を砕きながら掘り進める工法です。ロータリー工法では掘りにくい岩盤や硬い礫層に強く、関東地方に多い硬質地盤での実績も豊富です。古くからある工法ですが、硬い地質に対する確実性では現在も有力な選択肢です。
+          </p>
+          <div class="pro-con-grid">
+            <div class="pro-con-box pro">
+              <div class="pro-con-label pro">メリット</div>
+              <ul class="pro-con-list">
+                <li>岩盤・硬質地盤・礫層でも掘削できる</li>
+                <li>足利・佐野山側など難地盤エリアにも対応可能</li>
+                <li>機械構造がシンプルで信頼性が高い</li>
+                <li>特殊地質でロータリーが難しい現場での代替として有効</li>
+              </ul>
+            </div>
+            <div class="pro-con-box con">
+              <div class="pro-con-label con">デメリット・注意点</div>
+              <ul class="pro-con-list">
+                <li>掘削スピードがロータリー工法より遅い傾向がある</li>
+                <li>衝撃音・振動が発生するため住宅密集地では注意が必要</li>
+                <li>大口径の掘削には向かない場合がある</li>
+                <li>泥水排出の管理が必要（現場によっては制約あり）</li>
+                <li>深度が深くなるほど工期と費用が増加しやすい</li>
+              </ul>
+            </div>
+          </div>
+          <div class="method-recommend">
+            <strong>こんな現場に向いています</strong>
+            ロータリー工法を試みたが掘削が困難だった硬質地盤の現場、山沿い・丘陵地・礫層が多いと分かっているエリア、ロータリーでは歯が立たない岩盤層が存在する可能性がある現場に向いています。
+          </div>
         </div>
       </div>
-      <div class="method-card fade-up d3">
-        <div class="method-num">03</div>
-        <div class="method-icon">📏</div>
-        <div class="method-subtitle">DRIVING METHOD</div>
-        <h3 class="method-title">打込み工法</h3>
-        <p class="method-desc">鉄管を地面に打ち込む比較的シンプルな工法。浅い地下水を利用する家庭用の打ち込み井戸に適しており、工期が短く費用を抑えられます。地盤が軟らかい場所での施工に向いています。</p>
-        <div class="method-tags">
-          <span class="method-tag">浅井戸向け</span><span class="method-tag">家庭用</span><span class="method-tag">短工期</span>
+ 
+      <!-- 03 打込み工法 -->
+      <div class="method-block fade-up">
+        <div class="method-block-left">
+          <div class="method-block-left-inner">
+            <div class="method-num-big">03</div>
+            <div class="method-en">DRIVING METHOD</div>
+            <div class="method-title-big">打込み工法</div>
+            <div class="method-tags">
+              <span class="method-tag">浅井戸</span>
+              <span class="method-tag">家庭用</span>
+              <span class="method-tag">短工期</span>
+              <span class="method-tag">低コスト</span>
+            </div>
+          </div>
+        </div>
+        <div class="method-block-right">
+          <p class="method-overview">
+            先端に取水用フィルターを付けた鉄管を、ハンマーなどで地面に直接打ち込んでいく工法です。機械・設備が比較的コンパクトで、重機の搬入が難しい狭い敷地でも対応しやすいのが特徴です。浅い地下水（一般的に深さ10〜20m程度まで）を利用する家庭用の打込み井戸として、シンプルな構造で古くから使われてきた工法です。
+          </p>
+          <div class="pro-con-grid">
+            <div class="pro-con-box pro">
+              <div class="pro-con-label pro">メリット</div>
+              <ul class="pro-con-list">
+                <li>費用が比較的安く抑えられる</li>
+                <li>工期が短い（1〜数日で完了するケースも）</li>
+                <li>コンパクトな機材で狭い敷地でも施工しやすい</li>
+                <li>家庭用の散水・洗車・非常用水源として十分な水量が得られる</li>
+                <li>構造がシンプルで後のメンテナンスも行いやすい</li>
+              </ul>
+            </div>
+            <div class="pro-con-box con">
+              <div class="pro-con-label con">デメリット・注意点</div>
+              <ul class="pro-con-list">
+                <li>対応深度が浅く（概ね20m前後が限界）大量取水は難しい</li>
+                <li>地表に近い浅い水脈は水質・水量が季節で変動しやすい</li>
+                <li>農業・工業用の大量取水には向かない</li>
+                <li>礫・石が多い地盤や硬質地盤には打ち込めない</li>
+                <li>浅い水脈は生活排水・農薬などの影響を受けやすい（水質確認が重要）</li>
+              </ul>
+            </div>
+          </div>
+          <div class="method-recommend">
+            <strong>こんな現場に向いています</strong>
+            家庭の庭の散水・洗車用、災害時の非常用水源として備えたい場合、軟弱な地盤で浅い水脈が豊富なエリア（下野市周辺など鬼怒川流域の低地など）での家庭用途に適しています。
+          </div>
         </div>
       </div>
-      <div class="method-card fade-up d4">
-        <div class="method-num">04</div>
-        <div class="method-icon">🌊</div>
-        <div class="method-subtitle">WATER JET METHOD</div>
-        <h3 class="method-title">ウォータージェット工法</h3>
-        <p class="method-desc">高圧の水流で地盤を崩しながら掘削する工法。騒音・振動が少なく、住宅密集地や環境に配慮が必要な現場に適しています。周辺環境への影響を最小限に抑えた施工が可能です。</p>
-        <div class="method-tags">
-          <span class="method-tag">低騒音</span><span class="method-tag">住宅地対応</span><span class="method-tag">環境配慮</span>
+ 
+      <!-- 04 ウォータージェット工法 -->
+      <div class="method-block fade-up">
+        <div class="method-block-left">
+          <div class="method-block-left-inner">
+            <div class="method-num-big">04</div>
+            <div class="method-en">WATER JET METHOD</div>
+            <div class="method-title-big">ウォータージェット工法</div>
+            <div class="method-tags">
+              <span class="method-tag">低騒音</span>
+              <span class="method-tag">低振動</span>
+              <span class="method-tag">住宅地対応</span>
+              <span class="method-tag">環境配慮</span>
+            </div>
+          </div>
+        </div>
+        <div class="method-block-right">
+          <p class="method-overview">
+            高圧の水を噴射しながら地盤を崩し、崩した土砂を水とともに地上に排出しながら掘り進める工法です。回転・打撃を使わないため騒音・振動が非常に少なく、住宅密集地や近隣への配慮が求められる現場での施工に向いています。ただし対応できる地質に制限があるため、まず地盤調査での確認が必要です。
+          </p>
+          <div class="pro-con-grid">
+            <div class="pro-con-box pro">
+              <div class="pro-con-label pro">メリット</div>
+              <ul class="pro-con-list">
+                <li>騒音・振動が極めて少なく住宅地・市街地での施工に適する</li>
+                <li>近隣への影響を最小限に抑えられる</li>
+                <li>掘削時の地盤への負荷が比較的小さい</li>
+                <li>機材がコンパクトで搬入しやすい現場が多い</li>
+              </ul>
+            </div>
+            <div class="pro-con-box con">
+              <div class="pro-con-label con">デメリット・注意点</div>
+              <ul class="pro-con-list">
+                <li>軟弱地盤・砂質地盤に限られ、硬い地盤・岩盤には不向き</li>
+                <li>大量の水を必要とするため給水・排水の確保が必要</li>
+                <li>深い水脈への対応に限界がある</li>
+                <li>排出される泥水の処理スペースが必要</li>
+                <li>他工法と比較して取水量が少なくなりやすい</li>
+              </ul>
+            </div>
+          </div>
+          <div class="method-recommend">
+            <strong>こんな現場に向いています</strong>
+            住宅街の中・道路に面した施工など近隣への騒音・振動に配慮が必要な現場、軟らかい砂質・粘土質の地盤で水脈が浅い場所、施工スペースが限られる敷地での工事に向いています。
+          </div>
         </div>
       </div>
-    </div>
-
+ 
+    </div><!-- /.method-list -->
+ 
+    <!-- 工法選定の流れ -->
     <div class="selection-guide fade-up">
-      <div class="selection-guide-inner">
-        <h3>工法選定の流れ</h3>
-        <p>最適な工法は、現地の地盤状況・水脈の深さ・用途・予算などを総合的に判断して決定します。まずはお気軽にご相談ください。</p>
-        <div class="guide-steps">
-          <div class="guide-step">
-            <div class="guide-step-num">01</div>
-            <div class="guide-step-title">現地調査</div>
-            <div class="guide-step-desc">現場の地盤状況・周辺環境・水脈データを確認し、施工条件を把握します。</div>
-          </div>
-          <div class="guide-step">
-            <div class="guide-step-num">02</div>
-            <div class="guide-step-title">工法の選定</div>
-            <div class="guide-step-desc">地盤・深度・用途・コストを考慮し、最適な工法と機材を選定します。</div>
-          </div>
-          <div class="guide-step">
-            <div class="guide-step-num">03</div>
-            <div class="guide-step-title">お見積り・施工</div>
-            <div class="guide-step-desc">無料お見積りをご提出し、ご承認後に安全・丁寧に施工を実施します。</div>
-          </div>
+      <h3>島崎工業の工法選定の流れ</h3>
+      <p class="selection-guide-sub">「どの工法が最適か」は、現地を見てみないと正直わかりません。弊社では、まず現地調査を実施した上で、地盤・水脈・用途・予算・周辺環境を総合的に判断してご提案します。</p>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="guide-step-num">01</div>
+          <div class="guide-step-title">ヒアリング・現地調査</div>
+          <div class="guide-step-desc">用途・必要水量・エリア・周辺環境などをお聞きし、現場の地盤状況・水脈データを確認。過去の近隣施工データも参考にします。</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">02</div>
+          <div class="guide-step-title">工法・深度の選定</div>
+          <div class="guide-step-desc">調査結果をもとに最適な工法を選定。複数の工法が候補になる場合はメリット・デメリットを丁寧にご説明し、お客様と一緒に判断します。</div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">03</div>
+          <div class="guide-step-title">無料お見積り・ご説明</div>
+          <div class="guide-step-desc">選定工法・工期・概算費用を記載した見積書をご提出。疑問点は納得いくまでご説明します。ご契約はご確認後に。</div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
+ 
+<!-- COMPARISON TABLE -->
+<section class="compare-section">
+  <div class="compare-inner">
+    <div class="section-label fade-up" style="color:var(--cyan)">COMPARISON</div>
+    <h2 class="section-title fade-up" style="color:var(--white)">工法比較表<span class="en">METHOD COMPARISON</span></h2>
+    <p class="section-desc fade-up" style="color:rgba(255,255,255,.45)">各工法の特性を一覧で比較します。最終的な判断は必ず現地調査の上で行います。</p>
+    <table class="compare-table fade-up">
+      <thead>
+        <tr>
+          <th>工法</th>
+          <th>対応深度</th>
+          <th>費用目安</th>
+          <th>工期目安</th>
+          <th>騒音・振動</th>
+          <th>対応地盤</th>
+          <th>主な用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ロータリー工法<span class="best-tag">主力</span></td>
+          <td>30〜200m以上</td>
+          <td>高め</td>
+          <td>数日〜2週間</td>
+          <td>中程度</td>
+          <td>砂礫・粘土・砂岩など幅広く対応</td>
+          <td>農業用・工業用・大量取水</td>
+        </tr>
+        <tr>
+          <td>パーカッション工法</td>
+          <td>30〜150m程度</td>
+          <td>高め〜中</td>
+          <td>1週間〜</td>
+          <td>大きめ（衝撃音あり）</td>
+          <td>岩盤・礫層・硬質地盤に強い</td>
+          <td>難地盤での農業・工業用</td>
+        </tr>
+        <tr>
+          <td>打込み工法</td>
+          <td>5〜20m程度</td>
+          <td>低い</td>
+          <td>1〜数日</td>
+          <td>小さめ</td>
+          <td>軟弱地盤・砂質地盤のみ</td>
+          <td>家庭用・散水・非常用水源</td>
+        </tr>
+        <tr>
+          <td>ウォータージェット工法</td>
+          <td>10〜50m程度</td>
+          <td>中程度</td>
+          <td>数日</td>
+          <td>非常に小さい</td>
+          <td>軟弱・砂質地盤に限定</td>
+          <td>住宅地・環境配慮が必要な現場</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:rgba(255,255,255,.3);margin-top:16px">※費用・工期は現場の条件・深度・地質によって大きく変わります。正確な見積りは現地調査後にご提出します。</p>
+  </div>
+</section>
+ 
 <div class="cta-band">
   <div class="cta-band-inner">
-    <h2>工法についてのご質問もお気軽に</h2>
-    <p class="cta-band-sub">どの工法が最適か、まずはご相談ください。現地調査・お見積りは無料です。</p>
+    <h2>工法のご相談・現地調査はお気軽に</h2>
+    <p class="cta-band-sub">「どの工法が合うか分からない」という段階でも大丈夫です。現地を見た上で、正直にご提案します。調査・見積りは無料です。</p>
     <div class="cta-band-tel"><a href="tel:0285408522">0285-40-8522</a></div>
     <div class="cta-band-label">受付時間 8:00〜18:00 ／ 担当者直通：080-1081-1725</div>
     <div class="cta-band-btns">
