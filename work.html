@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1E3A;--blue:#0D3B7A;--blue-l:#1565C0;
+  --cyan:#00B4D8;--cyan-l:#90E0EF;
+  --white:#FFFFFF;--light:#EBF4F8;--charcoal:#07121F;
+  --silver:#7A9AB5;--silver-l:#B0C8DC;
+  --border:rgba(0,180,216,.15);--black:#040A12;
+  --gold:#C9A84C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;background:var(--white);color:var(--navy);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(11,30,58,.97);box-shadow:0 2px 24px rgba(0,0,0,.4);backdrop-filter:blur(12px)}
+.header-inner{max-width:1360px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.logo-en{font-family:"Oswald",sans-serif;font-size:17px;font-weight:700;color:var(--cyan);letter-spacing:.16em}
+.logo-ja{font-size:10px;font-weight:300;color:var(--silver-l);letter-spacing:.15em}
+nav.pc-nav{display:flex;align-items:center;gap:0;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+nav.pc-nav a{font-size:11px;color:rgba(255,255,255,.7);letter-spacing:.04em;transition:color .2s;white-space:nowrap;padding:4px 9px;border-right:1px solid rgba(255,255,255,.08)}
+nav.pc-nav a:first-child{border-left:1px solid rgba(255,255,255,.08)}
+nav.pc-nav a:hover,nav.pc-nav a.active{color:var(--cyan);background:rgba(0,180,216,.07)}
+.header-tel{display:flex;flex-direction:column;gap:1px;text-align:right;flex-shrink:0}
+.header-tel span{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.06em}
+.header-tel strong{font-family:"Oswald",sans-serif;font-size:18px;color:var(--white);letter-spacing:.06em}
+.btn-primary{background:var(--cyan);color:var(--navy);font-size:11px;font-weight:700;padding:9px 16px;letter-spacing:.08em;transition:background .2s;white-space:nowrap;flex-shrink:0}
+.btn-primary:hover{background:var(--cyan-l);color:var(--navy)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;margin-left:auto}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:rgba(4,10,18,.99);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow-y:auto;padding:20px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-size:17px;color:var(--white);letter-spacing:.1em;transition:color .2s;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);width:100%;max-width:280px;text-align:center}
+.mobile-nav a:hover{color:var(--cyan)}
+.page-hero{margin-top:72px;background:linear-gradient(135deg,var(--charcoal) 0%,#0a1e36 100%);padding:80px 24px;position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,180,216,.08) 1px,transparent 1px);background-size:32px 32px}
+.page-hero-inner{max-width:1200px;margin:0 auto;position:relative}
+.page-hero-label{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.3em;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.page-hero-label::before{content:"";display:block;width:24px;height:1px;background:var(--cyan)}
+.page-hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,4vw,48px);color:var(--white);font-weight:700;margin-bottom:12px}
+.page-hero-sub{font-size:14px;color:rgba(255,255,255,.55)}
+.breadcrumb{margin-top:24px;display:flex;gap:8px;align-items:center}
+.breadcrumb a,.breadcrumb span{font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.05em;transition:color .2s}
+.breadcrumb a:hover{color:var(--cyan)}
+.breadcrumb .sep{color:rgba(255,255,255,.2)}
+.section{padding:96px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.28em;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:"";display:block;width:28px;height:1px;background:var(--cyan)}
+.section-title{font-family:"Noto Serif JP",serif;font-size:clamp(24px,3vw,38px);color:var(--navy);font-weight:700;margin-bottom:10px;line-height:1.3}
+.section-title .en{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--silver);display:block;margin-top:6px;font-weight:400}
+.section-desc{font-size:14px;color:var(--silver);line-height:1.9;max-width:600px;margin-bottom:52px}
+.btn-sky{background:var(--cyan);color:var(--navy);font-size:13px;font-weight:700;padding:14px 36px;letter-spacing:.1em;transition:background .2s;display:inline-block}
+.btn-sky:hover{background:var(--cyan-l)}
+.btn-outline-w{border:1px solid rgba(255,255,255,.35);color:var(--white);font-size:13px;padding:13px 36px;letter-spacing:.1em;transition:border-color .2s,background .2s;display:inline-block}
+.btn-outline-w:hover{border-color:var(--cyan);background:rgba(0,180,216,.1)}
+.btn-outline-navy{border:1px solid var(--navy);color:var(--navy);font-size:13px;padding:12px 32px;letter-spacing:.08em;transition:background .2s,color .2s;display:inline-block}
+.btn-outline-navy:hover{background:var(--navy);color:var(--white)}
+.cta-band{background:linear-gradient(135deg,var(--charcoal) 0%,#0a1e36 100%);padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,180,216,.07) 1px,transparent 1px);background-size:32px 32px}
+.cta-band-inner{position:relative;z-index:1}
+.cta-band h2{font-family:"Noto Serif JP",serif;font-size:clamp(20px,2.8vw,34px);color:var(--white);font-weight:700;margin-bottom:14px}
+.cta-band-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:36px;line-height:1.9}
+.cta-band-tel{font-family:"Oswald",sans-serif;font-size:clamp(32px,4.5vw,50px);color:var(--white);font-weight:700;letter-spacing:.06em;margin-bottom:6px}
+.cta-band-tel a{color:inherit}
+.cta-band-label{font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.1em;margin-bottom:32px}
+.cta-band-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(--border)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-desc{font-size:13px;color:var(--silver);line-height:1.9;margin-bottom:20px}
+.footer-address{font-size:12px;color:var(--silver);line-height:2;font-style:normal}
+.footer-col-title{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--cyan);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:8px}
+.footer-links a{font-size:13px;color:var(--silver);transition:color .2s;letter-spacing:.04em}
+.footer-links a:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25);letter-spacing:.08em}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+@media(max-width:1100px){nav.pc-nav a{padding:4px 7px;font-size:10px}}
+@media(max-width:1024px){nav.pc-nav{display:none};.header-tel{display:none};.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.hamburger{display:flex};.footer-grid{grid-template-columns:1fr};.footer-bottom{flex-direction:column;gap:8px;text-align:center};.section{padding:72px 20px}}
+
+<title>業務案内 | 株式会社島崎工業 井戸工事 栃木県下野市</title>
+<meta name="description" content="島崎工業の業務案内。さく井工事・業務用井戸ポンプ設置・給水ポンプ設置・定期メンテナンスまで。テラル株式会社認定工事業者。">
+<style>
+.work-detail{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+.work-detail:last-child{margin-bottom:0}
+.work-detail.reverse{direction:rtl}
+.work-detail.reverse > *{direction:ltr}
+.work-detail-img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.work-detail-cat{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.25em;color:var(--cyan);margin-bottom:10px}
+.work-detail-title{font-family:"Noto Serif JP",serif;font-size:clamp(20px,2.5vw,30px);color:var(--navy);font-weight:700;margin-bottom:16px;line-height:1.35}
+.work-detail-desc{font-size:14px;color:var(--silver);line-height:1.9;margin-bottom:20px}
+.work-detail-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.work-detail-list li{font-size:13px;color:var(--navy);padding-left:18px;position:relative;line-height:1.7}
+.work-detail-list li::before{content:"▶";position:absolute;left:0;font-size:9px;color:var(--cyan);top:6px}
+.badge-teral{display:inline-block;background:var(--navy);color:var(--cyan);font-size:11px;padding:4px 12px;letter-spacing:.1em;margin-bottom:16px;font-family:"Oswald",sans-serif}
+@media(max-width:768px){.work-detail{grid-template-columns:1fr;gap:28px}.work-detail.reverse{direction:ltr}}
+</style>
+</head>
+<body>
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-en">SHIMAZAKI-KOUGYOU</span>
+      <span class="logo-ja">株式会社 島崎工業</span>
+    </a>
+    <nav class="pc-nav">
+      <a href="index.html">TOP</a>
+      <a href="work.html">業務案内</a>
+      <a href="jisseki.html">施工実績</a>
+      <a href="method.html">工法紹介</a>
+      <a href="merit.html">井戸のメリット</a>
+      <a href="equipment.html">保有設備</a>
+      <a href="about.html">島崎工業について</a>
+      <a href="faq.html">FAQ</a>
+      <a href="information.html">会社概要</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <div class="header-tel">
+      <span>お問い合わせ専用</span>
+      <strong>0285-40-8522</strong>
+    </div>
+    <a href="contact.html" class="btn-primary">無料相談</a>
+    <button class="hamburger" id="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMenu()">TOP</a>
+  <a href="work.html" onclick="closeMenu()">業務案内</a>
+  <a href="jisseki.html" onclick="closeMenu()">施工実績</a>
+  <a href="method.html" onclick="closeMenu()">工法紹介</a>
+  <a href="merit.html" onclick="closeMenu()">井戸のメリット</a>
+  <a href="equipment.html" onclick="closeMenu()">保有設備</a>
+  <a href="about.html" onclick="closeMenu()">島崎工業について</a>
+  <a href="faq.html" onclick="closeMenu()">よくある質問</a>
+  <a href="information.html" onclick="closeMenu()">会社概要</a>
+  <a href="contact.html" onclick="closeMenu()">お問い合わせ</a>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-label">SERVICES</div>
+    <h1 class="page-hero">業務案内</h1>
+    <p class="page-hero-sub">さく井工事からポンプ設置・メンテナンスまで、井戸工事全般を一貫してご対応します</p>
+    <div class="breadcrumb"><a href="index.html">TOP</a><span class="sep">/</span><span>業務案内</span></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label fade-up">OUR SERVICES</div>
+    <h2 class="section-title fade-up">島崎工業の業務案内<span class="en">WHAT WE DO</span></h2>
+    <p class="section-desc fade-up">井戸工事の専門業者として、さく井工事を中心に下記の業務を請け負っています。栃木県下野市を拠点に、関東一円からのご依頼に対応しております。</p>
+
+    <!-- さく井工事 -->
+    <div class="work-detail fade-up">
+      <img class="work-detail-img" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=700&auto=format&fit=crop" alt="さく井工事">
+      <div>
+        <div class="work-detail-cat">SERVICE 01 — WELL DRILLING</div>
+        <h3 class="work-detail-title">さく井工事</h3>
+        <p class="work-detail-desc">専用の掘削機械で地面を掘り、地下水脈を掘り当てる井戸築造工事です。家庭用・農業用・工業用など、あらゆる用途・タイプの井戸に対応しています。昭和55年の創業から積み上げた豊富な現場経験により、どのエリアで水が出やすく、どこが難しいかといった地域ごとの水脈知識を活かして確実な施工を行います。</p>
+        <ul class="work-detail-list">
+          <li>家庭用・農業用・工業用 全タイプ対応</li>
+          <li>関東エリアの水脈を熟知した経験豊富なスタッフが対応</li>
+          <li>現地調査・お見積りは無料</li>
+          <li>栃木県下野市を中心に関東一円に対応</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 業務用井戸ポンプ -->
+    <div class="work-detail reverse fade-up">
+      <img class="work-detail-img" src="https://images.unsplash.com/photo-1565945887714-d5139f4eb0ce?w=700&auto=format&fit=crop" alt="業務用井戸ポンプ設置">
+      <div>
+        <div class="work-detail-cat">SERVICE 02 — PUMP INSTALLATION</div>
+        <h3 class="work-detail-title">業務用井戸ポンプ設置</h3>
+        <p class="work-detail-desc">業務用井戸ポンプの設置を積極的に請け負っています。現場によって条件は大きく異なりますが、豊富な経験を生かして確実に対応します。ポンプ設置だけでなく、定期点検やメンテナンスも一貫して担当し、安定した稼働をサポートします。</p>
+        <ul class="work-detail-list">
+          <li>業務用・工業用ポンプの設置に多数の施工実績</li>
+          <li>設置後の定期点検・メンテナンスも一貫対応</li>
+          <li>現場環境に応じた最適なポンプ選定をアドバイス</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 給水ポンプ設置 -->
+    <div class="work-detail fade-up">
+      <img class="work-detail-img" src="https://images.unsplash.com/photo-1615811648503-479d06197ff5?w=700&auto=format&fit=crop" alt="給水ポンプ設置">
+      <div>
+        <div class="work-detail-cat">SERVICE 03 — WATER SUPPLY PUMP</div>
+        <div class="badge-teral">テラル株式会社 認定工事業者</div>
+        <h3 class="work-detail-title">給水ポンプ設置・点検・メンテナンス</h3>
+        <p class="work-detail-desc">弊社はテラル株式会社の認定工事業者として、同社が扱う各種給水ポンプの設置・点検・メンテナンスを行っています。長年の施工実績に基づく確かな技術力で、現場環境や製品に応じた的確な施工を実施します。定期メンテナンスにより、長期にわたる安定した水供給を実現します。</p>
+        <ul class="work-detail-list">
+          <li>テラル株式会社の認定工事業者として品質を保証</li>
+          <li>設置・点検・メンテナンスまで一貫対応</li>
+          <li>定期点検で長期安定稼働をサポート</li>
+          <li>故障・トラブル時の迅速な対応</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p class="cta-band-sub">現地調査・お見積りは無料です。どんな些細なことでもお気軽に。</p>
+    <div class="cta-band-tel"><a href="tel:0285408522">0285-40-8522</a></div>
+    <div class="cta-band-label">受付時間 8:00〜18:00 ／ 担当者直通：080-1081-1725</div>
+    <div class="cta-band-btns">
+      <a href="contact.html" class="btn-sky">メールでお問い合わせ</a>
+      <a href="jisseki.html" class="btn-outline-w">施工実績を見る</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div style="margin-bottom:20px">
+          <div style="font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;letter-spacing:.16em;color:var(--cyan)">SHIMAZAKI-KOUGYOU</div>
+          <div style="font-size:10px;color:var(--silver-l);letter-spacing:.15em">株式会社 島崎工業</div>
+        </div>
+        <p class="footer-desc">栃木県下野市を拠点に、関東一円で井戸工事を手がける専門業者。昭和55年の創業以来、さく井工事・ポンプ設置・メンテナンスで地域のライフラインを支えています。</p>
+        <address class="footer-address">〒329-0433 栃木県下野市緑6-6-6<br>TEL：0285-40-8522 ／ FAX：0285-44-8901<br>担当者直通：080-1081-1725<br>代表：島﨑 智和</address>
+      </div>
+      <div>
+        <div class="footer-col-title">PAGES</div>
+        <ul class="footer-links">
+          <li><a href="index.html">TOP</a></li>
+          <li><a href="work.html">業務案内</a></li>
+          <li><a href="jisseki.html">施工実績</a></li>
+          <li><a href="method.html">工法紹介</a></li>
+          <li><a href="merit.html">井戸のメリット</a></li>
+          <li><a href="equipment.html">保有設備</a></li>
+          <li><a href="about.html">島崎工業について</a></li>
+          <li><a href="faq.html">よくある質問</a></li>
+          <li><a href="information.html">会社概要</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">SERVICES</div>
+        <ul class="footer-links">
+          <li><a href="work.html">さく井工事</a></li>
+          <li><a href="work.html">業務用井戸ポンプ設置</a></li>
+          <li><a href="work.html">給水ポンプ設置</a></li>
+          <li><a href="work.html">ポンプ点検・メンテナンス</a></li>
+          <li><a href="method.html">各種工法紹介</a></li>
+          <li><a href="merit.html">井戸のメリット</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2024 株式会社島崎工業 All Rights Reserved.</div>
+    </div>
+  </div>
+</footer>
+<script>
+const hd=document.getElementById("site-header");
+window.addEventListener("scroll",()=>hd.classList.toggle("scrolled",window.scrollY>40),{passive:true});
+hd.classList.add("scrolled");
+const ham=document.getElementById("hamburger");
+const mNav=document.getElementById("mobileNav");
+ham.addEventListener("click",()=>{ham.classList.toggle("open");mNav.classList.toggle("open")});
+function closeMenu(){ham.classList.remove("open");mNav.classList.remove("open")}
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});
+document.querySelectorAll(".fade-up").forEach(el=>obs.observe(el));
+</script>
+<script>
+(function(){
+  var GAS_URL="https://script.google.com/macros/s/AKfycbzyUvFEYZkfys3-nULKCwA1SRK9VzZ3bXFowaylJMnmuNNzChw7gOBxpSDc8NGGtMazZg/exec";
+  var CLIENT_ID="shimazaki";
+  var ua=navigator.userAgent.toLowerCase();
+  var device=/iphone|android.*mobile/.test(ua)?"スマホ":/ipad/.test(ua)?"タブレット":"PC";
+  fetch(GAS_URL+"?id="+CLIENT_ID+"&mode=track&device="+encodeURIComponent(device),{mode:"no-cors"}).catch(function(){});
+})();
+</script>
+</body></html>
