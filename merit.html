@@ -94,16 +94,25 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
 @media(max-width:1100px){nav.pc-nav a{padding:4px 7px;font-size:10px}}
 @media(max-width:1024px){nav.pc-nav{display:none};.header-tel{display:none};.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:768px){.hamburger{display:flex};.footer-grid{grid-template-columns:1fr};.footer-bottom{flex-direction:column;gap:8px;text-align:center};.section{padding:72px 20px}}
-
+ 
 <title>井戸のメリット | 株式会社島崎工業 井戸工事 栃木県下野市</title>
 <meta name="description" content="井戸工事・地下水利用のメリットをご紹介。水道料金の削減・災害時の水源確保・農業・工業での安定供給など。島崎工業が45年の経験でサポートします。">
 <style>
-.merit-hero-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:80px;background:var(--charcoal)}
+/* STAT */
+.merit-hero-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:0;background:var(--charcoal)}
 .stat-block{padding:48px 32px;text-align:center;background:var(--charcoal);border:1px solid var(--border)}
 .stat-num{font-family:"Oswald",sans-serif;font-size:clamp(44px,6vw,72px);font-weight:700;color:var(--cyan);line-height:1;margin-bottom:6px}
-.stat-unit{font-size:14px;color:rgba(255,255,255,.5)}
 .stat-label{font-size:13px;color:rgba(255,255,255,.6);margin-top:8px;line-height:1.6}
-.merit-list{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-bottom:80px}
+ 
+/* INTRO */
+.merit-intro-block{background:var(--white);border:1px solid rgba(11,30,58,.1);padding:56px 60px;margin-bottom:0;position:relative;overflow:hidden}
+.merit-intro-block::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--cyan),rgba(0,180,216,.2))}
+.merit-intro-block p{font-size:15px;color:var(--navy);line-height:2.1;margin-bottom:20px}
+.merit-intro-block p:last-child{margin-bottom:0}
+.merit-intro-block strong{color:var(--cyan)}
+ 
+/* MERIT LIST */
+.merit-list{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-bottom:0}
 .merit-card{padding:40px 36px;border:1px solid rgba(11,30,58,.1);position:relative;overflow:hidden;transition:box-shadow .3s}
 .merit-card:hover{box-shadow:0 12px 40px rgba(11,30,58,.08)}
 .merit-card::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--cyan),transparent);opacity:0;transition:opacity .3s}
@@ -112,6 +121,8 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
 .merit-title{font-family:"Noto Serif JP",serif;font-size:20px;color:var(--navy);font-weight:700;margin-bottom:12px}
 .merit-desc{font-size:13px;color:var(--silver);line-height:1.9}
 .merit-point{display:inline-block;background:rgba(0,180,216,.08);color:var(--cyan);font-size:11px;padding:3px 10px;letter-spacing:.1em;margin-bottom:12px;font-family:"Oswald",sans-serif}
+ 
+/* SCENE */
 .scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
 .scene-card{overflow:hidden}
 .scene-card img{width:100%;height:180px;object-fit:cover;transition:transform .4s}
@@ -119,7 +130,50 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
 .scene-card-body{padding:20px;background:var(--light)}
 .scene-card-title{font-family:"Noto Serif JP",serif;font-size:16px;color:var(--navy);font-weight:700;margin-bottom:8px}
 .scene-card-desc{font-size:12px;color:var(--silver);line-height:1.8}
-@media(max-width:768px){.merit-hero-stat{grid-template-columns:1fr}.merit-list{grid-template-columns:1fr}.scene-grid{grid-template-columns:1fr}}
+ 
+/* AREA MAP */
+.area-section{background:var(--charcoal);padding:72px 24px;position:relative;overflow:hidden}
+.area-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,180,216,.06) 1px,transparent 1px);background-size:28px 28px}
+.area-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.area-card{padding:36px 32px;border:1px solid var(--border)}
+.area-card.good{border-color:rgba(0,180,216,.3);background:rgba(0,180,216,.05)}
+.area-card.bad{border-color:rgba(180,60,60,.3);background:rgba(180,60,60,.04)}
+.area-card-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.area-badge{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.15em;padding:5px 14px;font-weight:700}
+.area-badge.good{background:var(--cyan);color:var(--navy)}
+.area-badge.bad{background:rgba(200,80,80,.85);color:var(--white)}
+.area-card-title{font-family:"Noto Serif JP",serif;font-size:20px;color:var(--white);font-weight:700}
+.area-card-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:20px}
+.area-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.area-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:rgba(255,255,255,.75);line-height:1.6}
+.area-list li::before{content:"";width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.area-card.good .area-list li::before{background:var(--cyan)}
+.area-card.bad .area-list li::before{background:rgba(200,100,100,.9)}
+.area-note{font-size:12px;color:rgba(255,255,255,.35);margin-top:28px;line-height:1.7;border-top:1px solid var(--border);padding-top:20px}
+ 
+/* HUB LINKS */
+.hub-section{background:var(--light);padding:80px 24px}
+.hub-inner{max-width:1200px;margin:0 auto}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.hub-card{background:var(--white);border:1px solid rgba(11,30,58,.1);padding:32px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.hub-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(11,30,58,.1)}
+.hub-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--cyan)}
+.hub-card-cat{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.25em;color:var(--cyan)}
+.hub-card-title{font-family:"Noto Serif JP",serif;font-size:18px;color:var(--navy);font-weight:700;line-height:1.4}
+.hub-card-desc{font-size:13px;color:var(--silver);line-height:1.8;flex:1}
+.hub-card-link{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.15em;color:var(--cyan);display:flex;align-items:center;gap:6px}
+.hub-card-link::after{content:"→";transition:transform .2s}
+.hub-card:hover .hub-card-link::after{transform:translateX(4px)}
+ 
+@media(max-width:768px){
+  .merit-hero-stat{grid-template-columns:1fr}
+  .merit-intro-block{padding:36px 28px}
+  .merit-list{grid-template-columns:1fr}
+  .scene-grid{grid-template-columns:1fr}
+  .area-grid{grid-template-columns:1fr}
+  .hub-grid{grid-template-columns:1fr}
+}
 </style>
 </head><body>
 <header id="site-header">
@@ -168,12 +222,13 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
     <div class="breadcrumb"><a href="index.html">TOP</a><span class="sep">/</span><span>井戸のメリット</span></div>
   </div>
 </div>
-
-<section class="section" style="background:var(--charcoal)">
+ 
+<!-- KEY NUMBERS -->
+<section class="section" style="background:var(--charcoal);padding-bottom:0">
   <div class="section-inner">
     <div class="section-label fade-up" style="color:var(--cyan)">KEY NUMBERS</div>
     <h2 class="section-title fade-up" style="color:var(--white)">井戸の導入効果<span class="en">THE IMPACT</span></h2>
-    <div class="merit-hero-stat fade-up">
+    <div class="merit-hero-stat fade-up" style="margin-top:40px">
       <div class="stat-block">
         <div class="stat-num">90<span style="font-size:.5em">%</span></div>
         <div class="stat-label">農業用途での水道代削減<br>（導入事例の平均比較）</div>
@@ -189,71 +244,165 @@ footer{background:var(--charcoal);padding:64px 24px 0;border-top:1px solid var(-
     </div>
   </div>
 </section>
-
+ 
+<!-- INTRO TEXT -->
+<section class="section" style="background:var(--charcoal);padding-top:0">
+  <div class="section-inner" style="padding-top:48px">
+    <div class="merit-intro-block fade-up">
+      <p>
+        「水道代が年々上がっている」「断水のリスクに備えたい」「農業・工業用に安定した水源を確保したい」——そんなお悩みに対して、<strong>井戸（地下水）の活用</strong>は非常に有効な解決策です。
+      </p>
+      <p>
+        井戸というと古いイメージを持たれる方もいますが、現代の井戸は専用のポンプと組み合わせることで、水道と同様に蛇口をひねるだけで水が出る快適な環境を実現します。農業・工業・家庭と、あらゆる用途での導入実績があり、特に<strong>大量の水を定期的に使う農業・製造業の事業者様</strong>にとっては、年間の水道コストを劇的に削減できる有力な手段です。
+      </p>
+      <p>
+        島崎工業は昭和55年の創業以来、栃木県を中心とした関東エリアで数多くの井戸工事を手がけてきました。長年の現場経験を通じて蓄積してきた<strong>「地域ごとの水脈に関するノウハウ」</strong>が弊社最大の強みです。どのエリアで水が出やすく、どの地域は難しいか——地質データだけでなく、現場の肌感覚として把握しているからこそ、お客様に正直な見通しをお伝えできます。
+      </p>
+      <p>
+        このページでは、井戸導入の具体的なメリット・活用シーン・エリア別の水脈傾向について詳しくご説明します。ご不明点は何でもお気軽にご相談ください。
+      </p>
+    </div>
+  </div>
+</section>
+ 
+<!-- BENEFITS -->
 <section class="section">
   <div class="section-inner">
     <div class="section-label fade-up">BENEFITS</div>
-    <h2 class="section-title fade-up">井戸を持つメリット<span class="en">WHY WELL WATER</span></h2>
+    <h2 class="section-title fade-up">井戸を持つ4つのメリット<span class="en">WHY WELL WATER</span></h2>
     <p class="section-desc fade-up">水道に頼らない"自前の水源"を持つことで、コスト・安定供給・リスク管理の面で大きなメリットが生まれます。</p>
     <div class="merit-list">
       <div class="merit-card fade-up d1">
         <div class="merit-point">COST DOWN</div>
         <div class="merit-icon">💰</div>
         <h3 class="merit-title">水道料金を大幅に削減できる</h3>
-        <p class="merit-desc">農業・工業・畜産業など大量の水を使う事業者様にとって、井戸水の活用は年間の水道料金を大幅に削減します。初期投資はかかりますが、長期的なランニングコストの低減効果は非常に大きく、多くの事業者様にご好評いただいています。</p>
+        <p class="merit-desc">農業・工業・畜産業など大量の水を使う事業者様にとって、井戸水の活用は年間の水道料金を大幅に削減します。初期投資はかかりますが、長期的なランニングコストの低減効果は非常に大きく、多くの事業者様にご好評いただいています。水道料金の値上げが続く昨今、自前の水源を持つ意義はますます高まっています。</p>
       </div>
       <div class="merit-card fade-up d2">
         <div class="merit-point">DISASTER READY</div>
         <div class="merit-icon">🛡️</div>
-        <h3 class="merit-title">災害・断水時の水源として活用できる</h3>
-        <p class="merit-desc">地震や台風などの災害時、水道が断水しても井戸があれば生活・事業継続に必要な水を確保できます。非常用の水源として、近年注目が高まっています。ポンプと発電機を組み合わせることで、停電時にも対応できます。</p>
+        <h3 class="merit-title">災害・断水時の安定した水源になる</h3>
+        <p class="merit-desc">地震や台風などの災害時、水道インフラが断水しても井戸があれば生活・事業継続に必要な水を確保できます。近年は自治体や農業施設での防災用途としても注目が高まっています。ポンプと発電機を組み合わせることで停電時にも対応でき、BCP（事業継続計画）の観点からも有効です。</p>
       </div>
       <div class="merit-card fade-up d3">
         <div class="merit-point">STABLE SUPPLY</div>
         <div class="merit-icon">🌊</div>
         <h3 class="merit-title">安定した水量を継続的に確保できる</h3>
-        <p class="merit-desc">農業・畜産・工業などで大量の水を必要とする場面では、地下水脈を活用することで安定した水量を継続的に確保できます。水道の使用制限や料金値上げに左右されない、自前の水インフラを構築できます。</p>
+        <p class="merit-desc">農業・畜産・工業などで大量の水を必要とする場面では、地下水脈を活用することで安定した水量を継続的に確保できます。渇水期に水道の使用制限がかかる地域でも、地下水であれば影響を受けにくいケースが多く、事業の安定稼働に貢献します。</p>
       </div>
       <div class="merit-card fade-up d4">
         <div class="merit-point">ECO FRIENDLY</div>
         <div class="merit-icon">🌿</div>
         <h3 class="merit-title">環境への貢献・地下水の有効活用</h3>
-        <p class="merit-desc">地下水は再生可能な天然資源です。適切な管理のもとで利用することで、水資源の有効活用・環境への貢献につながります。また、地下水は自然にろ過されているため、一般的に軟水で用途によっては品質面でのメリットもあります。</p>
+        <p class="merit-desc">地下水は自然の水循環によって再生される天然資源です。適切な管理のもとで利用することで、水資源の有効活用・環境への貢献につながります。また、自然のろ過を経た地下水は一般的に軟水が多く、農業・工業の用途によっては水質面での利点もあります。</p>
       </div>
     </div>
-
-    <div class="section-label fade-up" style="margin-top:20px">USE CASES</div>
+ 
+    <!-- USE CASES -->
+    <div class="section-label fade-up" style="margin-top:72px">USE CASES</div>
     <h3 class="section-title fade-up" style="font-size:clamp(20px,2.5vw,30px)">活用シーン<span class="en">TYPICAL APPLICATIONS</span></h3>
+    <p class="section-desc fade-up">さく井工事の用途は多岐にわたります。主な活用シーンをご紹介します。</p>
     <div class="scene-grid">
       <div class="scene-card fade-up d1">
         <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4e6?w=600&auto=format&fit=crop" alt="農業用井戸" loading="lazy">
         <div class="scene-card-body">
           <div class="scene-card-title">農業・農園</div>
-          <div class="scene-card-desc">水田・畑・果樹園などの農業用水として。水道代の大幅削減と安定供給を同時に実現します。</div>
+          <div class="scene-card-desc">水田・畑・果樹園・ハウス栽培などの農業用水として。大量の用水を安定確保しながら水道代を大幅削減できます。栃木県内の農家様からのご依頼が最も多い用途です。</div>
         </div>
       </div>
       <div class="scene-card fade-up d2">
         <img src="https://images.unsplash.com/photo-1565945887714-d5139f4eb0ce?w=600&auto=format&fit=crop" alt="工業用井戸" loading="lazy">
         <div class="scene-card-body">
           <div class="scene-card-title">工場・工業施設</div>
-          <div class="scene-card-desc">製造工程・冷却水・洗浄水など工業用途に。大量使用でのコスト削減効果が顕著です。</div>
+          <div class="scene-card-desc">製造工程・冷却水・洗浄水など大量に水を使う工業用途に。長期的なランニングコストの削減効果が大きく、BCP対策としても有効です。</div>
         </div>
       </div>
       <div class="scene-card fade-up d3">
         <img src="https://images.unsplash.com/photo-1615811648503-479d06197ff5?w=600&auto=format&fit=crop" alt="家庭用井戸" loading="lazy">
         <div class="scene-card-body">
           <div class="scene-card-title">家庭・住宅</div>
-          <div class="scene-card-desc">庭の散水・洗車・緊急時の生活用水など。災害備えとしての家庭用井戸のニーズが高まっています。</div>
+          <div class="scene-card-desc">庭の散水・洗車・トイレ用水・緊急時の生活用水など。防災意識の高まりとともに、家庭用の備え井戸のご相談も増えています。</div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
+ 
+<!-- AREA INFO -->
+<section class="area-section">
+  <div class="area-inner">
+    <div class="section-label fade-up" style="color:var(--cyan)">AREA GUIDE</div>
+    <h2 class="section-title fade-up" style="color:var(--white)">エリア別の水脈傾向<span class="en">WELL WATER BY AREA</span></h2>
+    <p class="section-desc fade-up" style="color:rgba(255,255,255,.5)">
+      島崎工業では昭和55年の創業以来、関東各地で数多くの現場を経験してきました。その積み重ねから、地域ごとの水脈傾向についてある程度の見通しをお伝えできます。<br>
+      ※地質は同じエリア内でも場所によって大きく異なる場合があります。必ず現地調査の上でご判断ください。
+    </p>
+    <div class="area-grid">
+      <div class="area-card good fade-up d1">
+        <div class="area-card-head">
+          <div class="area-badge good">✓ 水が出やすいエリア</div>
+        </div>
+        <h3 class="area-card-title" style="margin-bottom:12px">比較的水が出やすい地域</h3>
+        <p class="area-card-desc">鬼怒川・利根川など大きな河川の流域や、扇状地・低地に広がるエリアは地下水脈が発達しており、比較的良好な水量・水質が期待できます。弊社の施工拠点である下野市周辺は、鬼怒川の流域にあたり水脈条件が良好なエリアです。</p>
+        <ul class="area-list">
+          <li>栃木県下野市・小山市・壬生町周辺（鬼怒川流域）</li>
+          <li>栃木県栃木市・都賀エリア（利根川水系流域）</li>
+          <li>茨城県古河市・結城市周辺（低地・沖積層エリア）</li>
+          <li>埼玉県加須市・久喜市周辺（関東平野の中央低地）</li>
+        </ul>
+        <div class="area-note">※上記はあくまで傾向であり、同じエリアでも地点によって差があります。詳細は現地調査にてご確認します。</div>
+      </div>
+      <div class="area-card bad fade-up d2">
+        <div class="area-card-head">
+          <div class="area-badge bad">△ 難しいケースが多いエリア</div>
+        </div>
+        <h3 class="area-card-title" style="margin-bottom:12px">水が出にくい・難工事になりやすい地域</h3>
+        <p class="area-card-desc">山間部・丘陵地・岩盤が多い地域や、地表から水脈までの深さが深いエリアは、掘削難度が高くなる傾向があります。足利市や群馬県館林エリアは、地質条件から難工事になるケースが比較的多いです。ただし不可能ではなく、工法の選択や深度変更で対応できる場合もあります。</p>
+        <ul class="area-list">
+          <li>栃木県足利市周辺（山地・丘陵地が多い）</li>
+          <li>群馬県館林市・邑楽郡周辺（砂礫層が深い）</li>
+          <li>栃木県佐野市の山側エリア（地質が硬い）</li>
+          <li>台地・高台に位置する地点全般</li>
+        </ul>
+        <div class="area-note">※「出にくい」とは可能性が低いという意味であり、工法・深度によっては対応できるケースもあります。まずはご相談ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- HUB LINKS -->
+<section class="hub-section">
+  <div class="hub-inner">
+    <div class="section-label fade-up">RELATED PAGES</div>
+    <h2 class="section-title fade-up">関連情報もあわせてご覧ください<span class="en">EXPLORE MORE</span></h2>
+    <p class="section-desc fade-up">井戸の工法・施工実績・よくある疑問など、詳細情報はこちらからご確認いただけます。</p>
+    <div class="hub-grid">
+      <a href="method.html" class="hub-card fade-up d1">
+        <div class="hub-card-cat">DRILLING METHODS</div>
+        <div class="hub-card-title">工法紹介</div>
+        <div class="hub-card-desc">ロータリー工法・パーカッション工法など、地盤や用途に応じた最適な工法をご説明します。どの工法が合うかは現地調査で判断します。</div>
+        <div class="hub-card-link">工法紹介を見る</div>
+      </a>
+      <a href="jisseki.html" class="hub-card fade-up d2">
+        <div class="hub-card-cat">WORKS</div>
+        <div class="hub-card-title">施工実績</div>
+        <div class="hub-card-desc">農業用・工業用・家庭用など、島崎工業が手がけてきた様々な施工事例をご覧いただけます。現場ごとの対応力をご確認ください。</div>
+        <div class="hub-card-link">施工実績を見る</div>
+      </a>
+      <a href="faq.html" class="hub-card fade-up d3">
+        <div class="hub-card-cat">FAQ</div>
+        <div class="hub-card-title">よくある質問</div>
+        <div class="hub-card-desc">「費用はいくら？」「水は必ず出る？」「許可は必要？」など、井戸工事に関するよくある疑問にまとめてお答えしています。</div>
+        <div class="hub-card-link">よくある質問を見る</div>
+      </a>
+    </div>
+  </div>
+</section>
+ 
 <div class="cta-band">
   <div class="cta-band-inner">
     <h2>井戸の導入についてお気軽にご相談を</h2>
-    <p class="cta-band-sub">どんな用途・エリアでも対応します。まずは現地調査（無料）からご提案します。</p>
+    <p class="cta-band-sub">どんな用途・エリアでも対応します。まずは現地調査（無料）からご提案します。<br>お電話・メールどちらでもお気軽にどうぞ。</p>
     <div class="cta-band-tel"><a href="tel:0285408522">0285-40-8522</a></div>
     <div class="cta-band-label">受付時間 8:00〜18:00 ／ 担当者直通：080-1081-1725</div>
     <div class="cta-band-btns">
